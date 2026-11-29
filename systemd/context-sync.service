@@ -1,0 +1,10 @@
+[Unit]
+Description=context-sync: commit, rebase y push de la carpeta de notas
+
+[Service]
+Type=oneshot
+# Cambia la ruta del script y la carpeta que quieres sincronizar.
+ExecStart=%h/.local/bin/context-sync.sh %h/notas
+# 2 = conflicto: no es un fallo del servicio, queda escrito en el estado.
+SuccessExitStatus=2
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
